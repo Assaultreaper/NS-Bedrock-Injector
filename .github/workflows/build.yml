@@ -1,0 +1,62 @@
+name: Build MCAddonInjector
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  host-tests:
+    name: Host Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run core unit tests
+        run: |
+          g++ -std=gnu++17 -DHOST_TEST -Wall -Wextra -Wno-unused-parameter -Iinclude \
+            tests/test_core.cpp \
+            source/json_util.cpp \
+            source/manifest.cpp \
+            source/app_state.cpp \
+            source/save_manager.cpp \
+            -o /tmp/test_core
+          /tmp/test_core
+
+  build-switch:
+    name: Build Nintendo Switch NRO
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Switch portlibs (minizip, zlib)
+        run: |
+          dkp-pacman -Sy --noconfirm switch-zlib switch-minizip
+
+      - name: Build MCAddonInjector.nro
+        run: |
+          make -j$(nproc)
+          ls -lh MCAddonInjector.nro
+
+      - name: Upload NRO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MCAddonInjector
+          path: MCAddonInjector.nro
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MCAddonInjector.nro
+          generate_release_notes: true

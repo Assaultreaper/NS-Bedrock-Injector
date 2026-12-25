@@ -1,0 +1,26 @@
+# Build artifacts
+build/
+*.elf
+*.nacp
+*.nro
+*.nso
+*.nsp
+*.npdm
+*.map
+*.o
+*.d
+*.exe
+
+# Test / third-party Minecraft archives (never commit packs)
+*.mcaddon
+*.mcpack
+*.mcworld
+*.mctemplate
+*.zip
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
