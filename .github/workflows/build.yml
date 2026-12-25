@@ -39,9 +39,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Switch portlibs (minizip, zlib)
+      - name: Install Switch portlibs (zlib + minizip)
         run: |
-          dkp-pacman -Sy --noconfirm switch-zlib switch-minizip
+          dkp-pacman -Sy --noconfirm switch-zlib
 
       - name: Build MCAddonInjector.nro
         run: |
