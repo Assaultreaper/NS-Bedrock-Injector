@@ -10,7 +10,7 @@
 
 ## Why This Exists
 
-Installing Bedrock addons on Nintendo Switch via Checkpoint, JKSV, or DBI MTP Responder is notoriously slow: unpacked texture/resource packs often contain **thousands of tiny files**, turning MTP/SD transfers and full save backup/restore cycles into a multi-minute chore.
+Installing custom Bedrock add-ons (`.mcaddon`, `.mcpack`, texture packs, resource packs, behavior packs) on a modded Nintendo Switch (`0100D71004694000`) via Checkpoint, JKSV, or DBI MTP Responder is notoriously slow: unpacked packs often contain **thousands of tiny files**, turning MTP/SD transfers and full save backup/restore cycles into a multi-minute chore.
 
 **MC Addon Injector** solves this with a LAN web workflow inspired by [NX-Title-Editor](https://github.com/ImmortalEye3115/NX-Title-Editor):
 1. Launch `MCAddonInjector.nro` on your Switch.
@@ -105,6 +105,11 @@ g++ -std=gnu++17 -DHOST_TEST -Iinclude \
 > **Совет по безопасности:** перед первым использованием сделайте резервную копию сейва Minecraft в JKSV или Checkpoint.
 
 ---
+
+## Credits
+
+- Created by **KabachokPLAY** with **Google Gemini** (`gemini-code-assist[bot]`).
+- LAN Web UI workflow inspired by [NX-Title-Editor](https://github.com/ImmortalEye3115/NX-Title-Editor).
 
 ## License
 
