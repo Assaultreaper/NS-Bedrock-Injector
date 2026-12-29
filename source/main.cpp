@@ -32,7 +32,7 @@ std::string getSwitchIp(bool& connected) {
     return "";
 }
 
-const char* const kBase = "sdmc:/switch/MCAddonInjector";
+const char* const kBase = "sdmc:/switch/NS-Bedrock-Injector";
 
 std::vector<std::string> listSdPacks() {
     std::vector<std::string> out;
@@ -155,7 +155,7 @@ int main(int argc, char** argv) {
     size_t sd_index = 0;
     auto showSdPack = [&]() {
         if (sd_packs.empty()) {
-            state.log("info", "SD: put .mcpack files in switch/MCAddonInjector/packs, then press X");
+            state.log("info", "SD: put .mcpack files in switch/NS-Bedrock-Injector/packs, then press X");
         } else {
             state.log("info", "SD " + std::to_string(sd_index + 1) + "/" + std::to_string(sd_packs.size()) +
                                   " (Up/Down, A=install): " + sd_packs[sd_index]);

@@ -13,7 +13,7 @@ struct InstallOptions {
     bool use_dev_folders = false;
     bool backup_replaced = false;
     std::string original_filename;
-    std::string temp_dir;  // e.g. "sdmc:/switch/MCAddonInjector/tmp"
+    std::string temp_dir;  // e.g. "sdmc:/switch/NS-Bedrock-Injector/tmp"
 };
 
 class AddonInstaller {

@@ -479,8 +479,8 @@ void SwitchGui::render(uint32_t* fb, int stride,
     fillRect(fb, stride, 0, 76, kWidth, 2, kBorder);
 
     drawGrassLogo(fb, stride, 32, 17, 42);
-    drawText(fb, stride, font_32_, 90, 17, "MC Addon Injector", kTextMain);
-    drawPill(fb, stride, 392, 22, 32, font_20_, "v1.0.0", kInnerBg, kTextMuted, kBorder);
+    drawText(fb, stride, font_32_, 90, 17, "NS Bedrock Injector", kTextMain);
+    drawPill(fb, stride, 90 + font_32_.measureWidth("NS Bedrock Injector") + 20, 22, 32, font_20_, "v1.0.0", kInnerBg, kTextMuted, kBorder);
 
     // Right status pills in header
     int right_x = kWidth - 32;

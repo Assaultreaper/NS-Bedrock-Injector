@@ -1,4 +1,6 @@
-# MC Addon Injector
+# NS Bedrock Injector
+
+Based on [MC-Addon-Injector](https://github.com/KabachokPLAY/MC-Addon-Injector) by KabachokPLAY (MIT).
 
 **Fast LAN addon installer (`.mcaddon`, `.mcpack`, `.zip`) for Minecraft: Bedrock Edition on Nintendo Switch (Atmosphère CFW).**
 
@@ -12,8 +14,8 @@
 
 Installing custom Bedrock add-ons (`.mcaddon`, `.mcpack`, texture packs, resource packs, behavior packs) on a modded Nintendo Switch (`0100D71004694000`) via Checkpoint, JKSV, or DBI MTP Responder is notoriously slow: unpacked packs often contain **thousands of tiny files**, turning MTP/SD transfers and full save backup/restore cycles into a multi-minute chore.
 
-**MC Addon Injector** solves this with a LAN web workflow inspired by [NX-Title-Editor](https://github.com/ImmortalEye3115/NX-Title-Editor):
-1. Launch `MCAddonInjector.nro` on your Switch.
+**NS Bedrock Injector** solves this with a LAN web workflow inspired by [NX-Title-Editor](https://github.com/ImmortalEye3115/NX-Title-Editor):
+1. Launch `NS-Bedrock-Injector.nro` on your Switch.
 2. Open the displayed local URL (`http://<switch-ip>:8080`) in any browser on your PC or phone.
 3. Drag & drop your `.mcaddon`, `.mcpack`, or `.zip` file — it streams to the Switch as **one single file** and extracts locally straight into Minecraft's mounted save container (`games/com.mojang/...`).
 
@@ -34,20 +36,20 @@ Installing custom Bedrock add-ons (`.mcaddon`, `.mcpack`, texture packs, resourc
   - Pre-flight free space check before touching the save.
   - Periodic `fsdevCommitDevice` every **150 files or 8 MB** to prevent Horizon OS save journal overflow.
   - Locks the **HOME** button and app exit during active writes, with rollback on write failure.
-  - Optional SD backup of replaced/deleted packs (`sdmc:/switch/MCAddonInjector/backups/`).
+  - Optional SD backup of replaced/deleted packs (`sdmc:/switch/NS-Bedrock-Injector/backups/`).
   - Zip Slip (`../`) path traversal protection.
 
 ---
 
 ## Installation & Usage
 
-1. Download `MCAddonInjector.nro` from **Releases** and copy it to your SD card:
+1. Download `NS-Bedrock-Injector.nro` from **Releases** and copy it to your SD card:
    ```text
-   sdmc:/switch/MCAddonInjector/MCAddonInjector.nro
+   sdmc:/switch/NS-Bedrock-Injector/NS-Bedrock-Injector.nro
    ```
 2. Make sure **Minecraft is closed**.
 3. Open Homebrew Menu via **Title Takeover** (hold **`R`** while launching any installed game — *avoid Applet Mode / Album* for large packs).
-4. Launch **MC Addon Injector**.
+4. Launch **NS Bedrock Injector**.
 5. Open the URL shown on the Switch screen (`http://192.168.x.x:8080`) in a browser on the same Wi-Fi/LAN network.
 6. Drop one or more `.mcaddon`, `.mcpack`, or `.zip` files into the browser and wait for extraction & commit to finish.
 7. Press **`+`** on Switch to exit safely, then launch Minecraft — your packs will appear under **Global Resources** and **World Resource/Behavior Packs**.
@@ -91,14 +93,14 @@ g++ -std=gnu++17 -DHOST_TEST -Iinclude \
 ### Зачем это нужно
 Установка аддонов Minecraft Bedrock на прошитый Nintendo Switch через Checkpoint, JKSV или DBI (MTP) занимает много времени: распакованные текстурпаки и аддоны состоят из **тысяч мелких файлов**, а при работе через сейв-менеджеры приходится ещё и дампить/восстанавливать весь сейв целиком.
 
-**MC Addon Injector** решает это по принципу [NX-Title-Editor](https://github.com/ImmortalEye3115/NX-Title-Editor):
+**NS Bedrock Injector** решает это по принципу [NX-Title-Editor](https://github.com/ImmortalEye3115/NX-Title-Editor):
 - Запускаешь `.nro` на Switch и открываешь указанный локальный адрес (`http://192.168.x.x:8080`) в браузере на ПК или телефоне.
 - Перетаскиваешь `.mcaddon`, `.mcpack` или `.zip` — архив улетает на Switch **одним файлом** и локально распаковывается прямо в примонтированный сейв Minecraft (`games/com.mojang/...`).
 
 ### Установка и запуск
-1. Скачай `MCAddonInjector.nro` из раздела **Releases** и скопируй на SD-карту в `sdmc:/switch/MCAddonInjector/MCAddonInjector.nro`.
+1. Скачай `NS-Bedrock-Injector.nro` из раздела **Releases** и скопируй на SD-карту в `sdmc:/switch/NS-Bedrock-Injector/NS-Bedrock-Injector.nro`.
 2. Закрой Minecraft.
-3. Запусти Homebrew Menu через **Title Takeover** (удерживая **`R`** при запуске любой игры, не через Альбом) и открой **MC Addon Injector**.
+3. Запусти Homebrew Menu через **Title Takeover** (удерживая **`R`** при запуске любой игры, не через Альбом) и открой **NS Bedrock Injector**.
 4. Открой показанный на экране Switch адрес `http://192.168.x.x:8080` в браузере на ПК/телефоне в той же Wi-Fi сети.
 5. Закинь нужные `.mcaddon` / `.mcpack` / `.zip` файлы, дождись завершения распаковки, выйди по кнопке **`+`** и запускай Minecraft.
 

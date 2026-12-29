@@ -8,8 +8,8 @@
 namespace {
 
 #ifdef __SWITCH__
-constexpr const char* kSettingsDir = "sdmc:/switch/MCAddonInjector";
-constexpr const char* kSettingsPath = "sdmc:/switch/MCAddonInjector/settings.json";
+constexpr const char* kSettingsDir = "sdmc:/switch/NS-Bedrock-Injector";
+constexpr const char* kSettingsPath = "sdmc:/switch/NS-Bedrock-Injector/settings.json";
 #endif
 
 std::string currentTimeString() {

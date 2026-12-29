@@ -559,7 +559,7 @@ bool SaveManager::backupPackToSd(const std::string& category, const std::string&
     std::snprintf(ts, sizeof(ts), "%lld", static_cast<long long>(now));
 
 #ifdef __SWITCH__
-    std::string dst = std::string("sdmc:/switch/MCAddonInjector/backups/") +
+    std::string dst = std::string("sdmc:/switch/NS-Bedrock-Injector/backups/") +
                       ts + "_" + category + "_" + folder;
 #elif defined(HOST_TEST)
     std::string dst = mock_root_ + "/_test_backups/" + ts + "_" + category + "_" + folder;

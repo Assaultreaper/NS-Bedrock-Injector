@@ -1,4 +1,4 @@
-name: Build MCAddonInjector
+name: Build NS-Bedrock-Injector
 
 on:
   push:
@@ -39,20 +39,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build MCAddonInjector.nro
+      - name: Build NS-Bedrock-Injector.nro
         run: |
           make -j$(nproc)
-          ls -lh MCAddonInjector.nro
+          ls -lh NS-Bedrock-Injector.nro
 
       - name: Upload NRO artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MCAddonInjector
-          path: MCAddonInjector.nro
+          name: NS-Bedrock-Injector
+          path: NS-Bedrock-Injector.nro
 
       - name: Publish GitHub Release on tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: MCAddonInjector.nro
+          files: NS-Bedrock-Injector.nro
           generate_release_notes: true

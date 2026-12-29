@@ -8,13 +8,13 @@ endif
 
 include $(DEVKITPRO)/libnx/switch_rules
 
-TARGET		:=	MCAddonInjector
+TARGET		:=	NS-Bedrock-Injector
 BUILD		:=	build
 SOURCES		:=	source
 INCLUDES	:=	include
 ROMFS		:=	romfs
 
-APP_TITLE	:=	MC Addon Injector
+APP_TITLE	:=	NS Bedrock Injector
 APP_AUTHOR	:=	Kaba4ok
 APP_VERSION	:=	1.0.0
 ICON		:=	icon.jpg

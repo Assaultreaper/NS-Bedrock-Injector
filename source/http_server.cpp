@@ -22,7 +22,7 @@
 
 namespace {
 
-constexpr const char* kTmpDir = "sdmc:/switch/MCAddonInjector/tmp";
+constexpr const char* kTmpDir = "sdmc:/switch/NS-Bedrock-Injector/tmp";
 constexpr const char* kIndexPath = "romfs:/web/index.html";
 
 std::string toLowerAscii(std::string s) {
@@ -126,7 +126,7 @@ bool HttpServer::start(uint16_t preferred_port) {
     if (running_.load()) return true;
 
     mkdir("sdmc:/switch", 0777);
-    mkdir("sdmc:/switch/MCAddonInjector", 0777);
+    mkdir("sdmc:/switch/NS-Bedrock-Injector", 0777);
     mkdir(kTmpDir, 0777);
 
     listen_fd_ = socket(AF_INET, SOCK_STREAM, 0);
