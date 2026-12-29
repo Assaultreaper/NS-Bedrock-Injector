@@ -583,6 +583,13 @@ bool AddonInstaller::installArchive(const std::string& archive_path, const Insta
         used_targets.insert(key);
     }
 
+    if (!save_mgr_.backupWholeSave(&err)) {
+        state_.log("err", err);
+        state_.finishJobError(err);
+        cleanupTemp();
+        return false;
+    }
+
     uint32_t files_total = 0;
     uint64_t bytes_total = 0;
     for (const auto& p : packs) {

@@ -106,7 +106,8 @@ bool copyFileStream(const std::string& src, const std::string& dst) {
             break;
         }
     }
-    std::fclose(out);
+    if (std::ferror(in)) ok = false;
+    if (std::fclose(out) != 0) ok = false;
     std::fclose(in);
     return ok;
 }
@@ -121,10 +122,10 @@ bool copyDirRecursive(const std::string& src, const std::string& dst) {
     while ((ent = readdir(dir)) != nullptr) {
         std::string name = ent->d_name;
         if (name == "." || name == "..") continue;
-        std::string sp = src + "/" + name;
+        std::string sp = (src.back() == '/' ? src : src + "/") + name;
         std::string dp = dst + "/" + name;
         struct stat st{};
-        if (stat(sp.c_str(), &st) != 0) continue;
+        if (stat(sp.c_str(), &st) != 0) { ok = false; continue; }
         if (S_ISDIR(st.st_mode)) {
             if (!copyDirRecursive(sp, dp)) ok = false;
         } else {
@@ -145,6 +146,26 @@ SaveManager::SaveManager(AppState& state) : state_(state) {
 
 SaveManager::~SaveManager() {
     unmount();
+}
+
+bool SaveManager::backupWholeSave(std::string* err_out) {
+#ifdef __SWITCH__
+    ScopedLock lock(mutex_);
+    char name[64];
+    std::time_t now = std::time(nullptr);
+    std::strftime(name, sizeof(name), "%Y%m%d-%H%M%S", std::localtime(&now));
+    const std::string dst = "sdmc:/JKSV/Minecraft/AutoBackup_" +
+                            snap_.active_profile_uid.substr(0, 8) + "_" + name;
+    state_.log("info", "Backing up save...");
+    if (!snap_.mounted || !copyDirRecursive(std::string(kSaveMountPrefix) + "/", dst)) {
+        if (err_out) *err_out = "Save backup failed; nothing was installed. Check SD free space.";
+        return false;
+    }
+    state_.log("ok", "Backup: " + dst);
+#else
+    (void)err_out;
+#endif
+    return true;
 }
 
 bool SaveManager::isAllowedCategory(const std::string& category) {

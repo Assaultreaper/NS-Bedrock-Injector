@@ -70,6 +70,9 @@ public:
     bool findExistingPack(const std::string& category, const std::string& uuid,
                           const std::string& folder, InstalledPack& out);
 
+    // Copies the whole mounted save to sdmc:/JKSV/Minecraft/.
+    bool backupWholeSave(std::string* err_out = nullptr);
+
     // Commits pending writes to Horizon OS save journal.
     bool commitSave(std::string* err_out = nullptr);
 
